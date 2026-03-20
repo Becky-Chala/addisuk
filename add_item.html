@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Velvet Vault - Add Product</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-low": "#121c26",
+              "on-primary-container": "#002d43",
+              "secondary-container": "#009dde",
+              "on-surface": "#d9e3f1",
+              "on-surface-variant": "#bfc7d2",
+              "error-container": "#93000a",
+              "on-secondary-container": "#002f47",
+              "on-background": "#d9e3f1",
+              "surface-variant": "#2c3640",
+              "background": "#0a141e",
+              "secondary-fixed-dim": "#89ceff",
+              "tertiary-container": "#d37b1e",
+              "surface-container": "#16202a",
+              "tertiary": "#ffb77a",
+              "surface-tint": "#86cfff",
+              "primary": "#86cfff",
+              "on-secondary": "#00344d",
+              "primary-fixed-dim": "#86cfff",
+              "surface-container-highest": "#2c3640",
+              "secondary": "#89ceff",
+              "surface-container-high": "#212b35",
+              "error": "#ffb4ab",
+              "inverse-primary": "#00658f",
+              "on-primary-fixed": "#001e2e",
+              "surface-container-lowest": "#050f18",
+              "tertiary-fixed-dim": "#ffb77a",
+              "on-tertiary-fixed-variant": "#6d3a00",
+              "surface-dim": "#0a141e",
+              "surface": "#0a141e",
+              "surface-bright": "#303a45",
+              "on-tertiary": "#4c2700",
+              "on-tertiary-container": "#432100",
+              "outline-variant": "#3f4850",
+              "primary-container": "#129ad7",
+              "tertiary-fixed": "#ffdcc2",
+              "on-error-container": "#ffdad6",
+              "on-primary": "#00344c",
+              "secondary-fixed": "#c9e6ff",
+              "on-secondary-fixed-variant": "#004c6e",
+              "outline": "#89929b",
+              "on-secondary-fixed": "#001e2f",
+              "inverse-surface": "#d9e3f1",
+              "on-primary-fixed-variant": "#004c6d",
+              "on-tertiary-fixed": "#2e1500",
+              "inverse-on-surface": "#27313c",
+              "on-error": "#690005",
+              "primary-fixed": "#c8e6ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0a141e;
+            color: #d9e3f1;
+            font-family: 'Inter', sans-serif;
+            min-height: 100dvh;
+        }
+        .glass-card {
+            background: rgba(22, 32, 42, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .input-focus-glow:focus-within {
+            box-shadow: 0 0 0 1px rgba(134, 207, 255, 0.4), 0 0 15px rgba(134, 207, 255, 0.1);
+        }
+        input::placeholder, textarea::placeholder {
+            color: rgba(191, 199, 210, 0.3) !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background flex flex-col">
+<!-- TopAppBar Shell -->
+<header class="bg-[#0a141e]/80 backdrop-blur-xl fixed top-0 w-full z-50 border-b border-white/5">
+<div class="flex justify-between items-center px-6 h-16 w-full max-w-2xl mx-auto">
+<div class="flex items-center gap-3">
+<a class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="/webapp" data-icon="close">close</a>
+</div>
+<h1 class="text-base font-headline font-bold tracking-tight text-on-surface">New Listing</h1>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/20 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile avatar close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUlO2Bqrzsz2mPg1hr1I7-Sn_N_ENHJI2gf1N9h7xhuPHsekW5GEPn5_govnW-KVFfoyIxAYIEBlOO0Bv0gHCzo_fd7mcG9v5aA00L59o8R9MmVT1oCbTveCFT9zx45kKZcXKD7qlIE0lpyo0Ta3sYX41_bvw4z_2zosgzpCGp_9Az_fN1iX1CwqNINWjnlEGcOdep_MP5a4kEZzDFgeGrr2q1UD9aAuXGyCZHKRMGG92dTgoQDKicWJYjGFPmaSSaizbqTqwqfVU"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 w-full max-w-2xl mx-auto px-4 pt-20 pb-32">
+<div class="mb-6 px-2">
+<h2 class="font-headline text-2xl font-extrabold text-on-surface tracking-tight">Vault Registry</h2>
+<p class="font-body text-sm text-on-surface-variant mt-1">Showcase your asset with premium details.</p>
+</div>
+<!-- Form Container -->
+<div id="status-banner" class="hidden mb-4 px-2">
+<div class="rounded-xl bg-surface-container-high/50 border border-white/5 p-3 text-on-surface-variant text-sm font-body">
+<span id="status-text"> </span>
+</div>
+</div>
+<div class="glass-card rounded-3xl p-6 shadow-2xl overflow-hidden">
+<form id="add-product-form" class="space-y-8">
+<!-- Elegant Image Upload Area -->
+<div class="relative group">
+<div class="aspect-[4/3] w-full rounded-2xl bg-surface-container-lowest border border-dashed border-outline-variant/30 flex flex-col items-center justify-center transition-all hover:bg-surface-container-low hover:border-primary/50 cursor-pointer overflow-hidden" id="image-upload-dropzone" role="button" tabindex="0" aria-label="Upload product image">
+<img id="image-preview" class="hidden w-full h-full object-cover" alt="Product image preview" src=""/>
+<div id="image-upload-prompt" class="flex flex-col items-center gap-3 text-center px-6">
+<div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="add_photo_alternate">add_photo_alternate</span>
+</div>
+<div>
+<span class="block font-headline text-sm font-bold text-on-surface">Tap to add product image</span>
+<span class="block font-body text-[11px] text-on-surface-variant/60 mt-1 uppercase tracking-widest">High resolution recommended</span>
+</div>
+</div>
+</div>
+<input id="product-image-file" type="file" accept="image/*" class="hidden" />
+</div>
+<!-- Form Fields -->
+<div class="space-y-6">
+<!-- Product Name -->
+<div class="space-y-2">
+<label class="block font-label text-[11px] font-bold uppercase tracking-[0.15em] text-primary/80 ml-1">Product Title</label>
+<div class="input-focus-glow rounded-xl bg-surface-container-high/50 transition-all">
+<input id="product-name" class="w-full h-14 bg-transparent border-none rounded-xl px-4 text-on-surface text-base placeholder:text-on-surface-variant/20 focus:ring-0" placeholder="e.g. Royal Oak Selfwinding" type="text" autocomplete="off"/>
+</div>
+</div>
+<!-- Category Chips -->
+<div class="space-y-3">
+<label class="block font-label text-[11px] font-bold uppercase tracking-[0.15em] text-primary/80 ml-1">Category</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full border border-primary bg-primary/10 text-primary text-xs font-bold transition-all" type="button">Electronics</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant/30 bg-surface-container-high/50 text-on-surface-variant text-xs font-bold hover:border-primary/50 transition-all" type="button">Fashion</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant/30 bg-surface-container-high/50 text-on-surface-variant text-xs font-bold hover:border-primary/50 transition-all" type="button">Home</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant/30 bg-surface-container-high/50 text-on-surface-variant text-xs font-bold hover:border-primary/50 transition-all" type="button">Luxury</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant/30 bg-surface-container-high/50 text-on-surface-variant text-xs font-bold hover:border-primary/50 transition-all" type="button">Vehicles</button>
+</div>
+</div>
+<!-- Price and Negotiable -->
+<div class="space-y-3">
+<div class="flex justify-between items-end px-1">
+<label class="block font-label text-[11px] font-bold uppercase tracking-[0.15em] text-primary/80">Price</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant/60 group-hover:text-primary/60 transition-colors">Negotiable</span>
+<div class="relative inline-flex items-center">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-8 h-4 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</label>
+</div>
+<div class="input-focus-glow flex items-center rounded-xl bg-surface-container-high/50 transition-all pr-4">
+<input id="product-price" class="flex-1 h-14 bg-transparent border-none rounded-xl px-4 text-on-surface text-base placeholder:text-on-surface-variant/20 focus:ring-0" placeholder="0.00" type="number" inputmode="decimal" autocomplete="off"/>
+<span class="font-headline font-bold text-xs text-primary/60 tracking-widest">BIRR</span>
+</div>
+</div>
+<!-- Description -->
+<div class="space-y-2">
+<label class="block font-label text-[11px] font-bold uppercase tracking-[0.15em] text-primary/80 ml-1">Product Description</label>
+<div class="input-focus-glow rounded-xl bg-surface-container-high/50 transition-all">
+<textarea id="product-description" class="w-full bg-transparent border-none rounded-xl p-4 text-on-surface text-sm placeholder:text-on-surface-variant/20 focus:ring-0 resize-none" placeholder="Describe the condition, history, and key features of your asset..." rows="4"></textarea>
+</div>
+</div>
+<!-- Location and Seller Info -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block font-label text-[11px] font-bold uppercase tracking-[0.15em] text-primary/80 ml-1">Location</label>
+<div class="input-focus-glow flex items-center rounded-xl bg-surface-container-high/50 transition-all pl-4">
+<span class="material-symbols-outlined text-primary/60 text-xl" data-icon="location_on">location_on</span>
+<input id="product-location" class="flex-1 h-14 bg-transparent border-none rounded-xl px-2 text-on-surface text-base placeholder:text-on-surface-variant/20 focus:ring-0" placeholder="e.g. Bole, Addis Ababa" type="text" autocomplete="off"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block font-label text-[11px] font-bold uppercase tracking-[0.15em] text-primary/80 ml-1">Seller Identity (Telegram)</label>
+<div class="input-focus-glow flex items-center rounded-xl bg-surface-container-high/50 transition-all pl-4">
+<span class="text-primary/60 font-body text-lg">@</span>
+<input id="seller-username" class="flex-1 h-14 bg-transparent border-none rounded-xl px-2 text-on-surface text-base placeholder:text-on-surface-variant/20 focus:ring-0 opacity-80" placeholder="username" type="text" readonly/>
+</div>
+</div>
+</div>
+<!-- Image URL -->
+<div class="space-y-2">
+<label class="block font-label text-[11px] font-bold uppercase tracking-[0.15em] text-primary/80 ml-1">External Asset Link</label>
+<div class="input-focus-glow rounded-xl bg-surface-container-high/50 transition-all">
+<input id="product-image" class="w-full h-14 bg-transparent border-none rounded-xl px-4 text-on-surface text-base placeholder:text-on-surface-variant/20 focus:ring-0" placeholder="https://cloud-storage.com/asset-raw.jpg" type="url" autocomplete="off"/>
+</div>
+</div>
+</div>
+<!-- Enhanced Submit Button -->
+<div class="pt-4">
+<button class="w-full h-16 rounded-2xl bg-gradient-to-r from-primary via-primary-container to-primary text-on-primary font-headline font-bold text-lg shadow-[0_8px_30px_rgb(18,154,215,0.3)] active:scale-[0.98] active:brightness-90 transition-all duration-200" type="submit">
+                    Post to Vault
+                </button>
+<p class="text-center text-[10px] text-on-surface-variant/40 mt-4 uppercase tracking-[0.2em] font-medium">By posting, you agree to our curation terms</p>
+</div>
+</form>
+</div>
+<!-- Aesthetic Curation Card -->
+<div class="mt-8 mx-2 p-5 rounded-2xl bg-surface-container-lowest/50 border border-white/5 flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary text-xl" data-icon="verified">verified</span>
+</div>
+<div>
+<h4 class="font-headline text-sm font-bold text-on-surface">Curation Standard</h4>
+<p class="font-body text-xs text-on-surface-variant mt-1 leading-relaxed">Listings with multiple clear angles and verified prices are prioritized in the gallery spotlight.</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-8 pb-8 pt-4 bg-[#0a141e]/90 backdrop-blur-3xl z-50 border-t border-white/5">
+<!-- Inactive Home Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-colors group" href="/webapp">
+<span class="material-symbols-outlined text-2xl mb-1 group-hover:scale-110 transition-transform" data-icon="home">home</span>
+<span class="font-label text-[10px] font-semibold tracking-wider uppercase">Home</span>
+</a>
+<!-- Active Add Product Tab -->
+<a class="flex flex-col items-center justify-center text-primary" href="/webapp/add_item">
+<div class="relative">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="add_circle" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full"></div>
+</div>
+<span class="font-label text-[10px] font-bold tracking-wider uppercase">Add Item</span>
+</a>
+</nav>
+<script>
+(() => {
+  const STORAGE_KEY = "velvet_vault_products";
+  const MOCK_TELEGRAM_USER = { id: 0, username: "test_seller" };
+
+  // ================= Telegram safety (browser testing) =================
+  try {
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+  } catch (e) {}
+
+  function getTelegramUser() {
+    // If Telegram is missing (normal browser), return mock data.
+    try {
+      return (
+        window.Telegram?.WebApp?.initDataUnsafe?.user || MOCK_TELEGRAM_USER
+      );
+    } catch {
+      return MOCK_TELEGRAM_USER;
+    }
+  }
+
+  function sanitizeUsername(u) {
+    const s = (u ?? "").toString().trim();
+    if (!s) return "";
+    return s.startsWith("@") ? s.slice(1) : s;
+  }
+
+  const tgUser = getTelegramUser();
+  const tgUsername = sanitizeUsername(tgUser?.username);
+
+  // ================= DOM =================
+  const sellerUsernameInput = document.getElementById("seller-username");
+  const formEl = document.getElementById("add-product-form");
+  const dropzoneEl = document.getElementById("image-upload-dropzone");
+  const promptEl = document.getElementById("image-upload-prompt");
+  const previewEl = document.getElementById("image-preview");
+  const fileInputEl = document.getElementById("product-image-file");
+  const imageInputEl = document.getElementById("product-image");
+
+  const statusBannerEl = document.getElementById("status-banner");
+  const statusTextEl = document.getElementById("status-text");
+
+  if (sellerUsernameInput) sellerUsernameInput.value = tgUsername;
+
+  // ================= Storage =================
+  function loadProducts() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveProducts(products) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+  }
+
+  // addProduct(product): inserts the new product on top.
+  function addProduct(product) {
+    const products = loadProducts();
+    products.unshift(product);
+    saveProducts(products);
+    return products;
+  }
+
+  // renderProducts(products): used here to display listing count.
+  function renderProducts(products) {
+    if (!statusTextEl) return;
+    statusTextEl.textContent = `✅ Saved! You now have ${products.length} listing(s). Redirecting...`;
+  }
+
+  // ================= Utilities =================
+  function escapeLocal(v) {
+    return (v ?? "").toString();
+  }
+
+  function setStatusVisible(message) {
+    if (!statusBannerEl) return;
+    if (statusTextEl && message) statusTextEl.textContent = message;
+    statusBannerEl.classList.remove("hidden");
+  }
+
+  function validateProduct(product) {
+    const missing = [];
+    if (!product.name) missing.push("Product Title");
+    if (!product.price) missing.push("Price");
+    if (!product.description) missing.push("Product Description");
+    if (!product.location) missing.push("Location");
+    if (!product.image) missing.push("Product Image");
+    if (product.price) {
+      const priceNum = parseFloat(product.price);
+      if (!Number.isFinite(priceNum) || priceNum <= 0) missing.push("Valid Price");
+    }
+
+    // If multiple are missing, keep message readable.
+    return missing.length ? missing : null;
+  }
+
+  function collectProductFromForm() {
+    const name = escapeLocal(document.getElementById("product-name")?.value).trim();
+    const price = escapeLocal(document.getElementById("product-price")?.value).trim();
+    const description = escapeLocal(
+      document.getElementById("product-description")?.value
+    ).trim();
+    const image = escapeLocal(document.getElementById("product-image")?.value).trim();
+    const location = escapeLocal(document.getElementById("product-location")?.value).trim();
+
+    return {
+      id: Date.now().toString(),
+      name,
+      price,
+      description,
+      image,
+      username: tgUsername || "",
+      location
+    };
+  }
+
+  function addProductFromForm() {
+    const product = collectProductFromForm();
+    const missing = validateProduct(product);
+    if (missing) {
+      alert(`Please fill the required fields: ${missing.join(", ")}.`);
+      return;
+    }
+
+    const products = addProduct(product);
+    setStatusVisible("✅ Product added successfully. Redirecting...");
+    renderProducts(products);
+
+    setTimeout(() => {
+      window.location.href = "/webapp";
+    }, 900);
+  }
+
+  // ================= Tap-to-upload (image -> data URL) =================
+  if (dropzoneEl && fileInputEl) {
+    const openFilePicker = () => fileInputEl.click();
+    dropzoneEl.addEventListener("click", openFilePicker);
+    dropzoneEl.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") openFilePicker();
+    });
+  }
+
+  if (fileInputEl && previewEl && promptEl && imageInputEl) {
+    fileInputEl.addEventListener("change", () => {
+      const file = fileInputEl.files && fileInputEl.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = (reader.result ?? "").toString();
+        if (!dataUrl) return;
+        previewEl.src = dataUrl;
+        previewEl.classList.remove("hidden");
+        promptEl.classList.add("hidden");
+        imageInputEl.value = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  if (formEl) {
+    formEl.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      addProductFromForm();
+    });
+  }
+})();
+</script>
+</body></html>
